@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Goodreads SFPL Timing</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      width: 520px;
+      margin: 0;
+      padding: 12px 14px;
+      color: #222;
+      font-size: 12px;
+      background: #fafafa;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: 14px;
+      margin: 0;
+      color: #382110;
+    }
+    .actions {
+      display: flex;
+      gap: 6px;
+    }
+    button {
+      padding: 4px 9px;
+      font-size: 11px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      background: #fff;
+      cursor: pointer;
+    }
+    button:hover { background: #eee; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid #e5e5e5;
+      border-radius: 6px;
+      padding: 8px 10px;
+    }
+    .card h2 {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: #666;
+      margin: 0 0 6px;
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px 8px;
+    }
+    .metric-val { font-weight: 700; font-size: 13px; color: #111; }
+    .metric-lbl { font-size: 10px; color: #777; }
+    .dist {
+      background: #fff;
+      border: 1px solid #e5e5e5;
+      border-radius: 6px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+    }
+    .dist h2 {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: #666;
+      margin: 0 0 6px;
+    }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 78px 1fr 48px;
+      align-items: center;
+      gap: 8px;
+      margin: 3px 0;
+      font-size: 11px;
+    }
+    .bar-track {
+      height: 10px;
+      background: #eee;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: #6b4f35;
+      border-radius: 3px;
+    }
+    .bar-count { text-align: right; color: #555; font-variant-numeric: tabular-nums; }
+    .table-wrap {
+      max-height: 240px;
+      overflow-y: auto;
+      background: #fff;
+      border: 1px solid #e5e5e5;
+      border-radius: 6px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+    }
+    th, td {
+      padding: 5px 6px;
+      border-bottom: 1px solid #f0f0f0;
+      text-align: left;
+    }
+    th {
+      position: sticky;
+      top: 0;
+      background: #f4f1ea;
+      color: #382110;
+      font-weight: 600;
+    }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    td.title { max-width: 190px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .empty { padding: 16px; text-align: center; color: #777; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Goodreads Lookup Timing</h1>
+    <div class="actions">
+      <button id="copyBtn">Copy JSON</button>
+      <button id="clearBtn">Clear</button>
+    </div>
+  </header>
+
+  <div class="cards" id="summaryCards"></div>
+  <div class="dist" id="distBox"></div>
+  <div class="table-wrap" id="tableWrap"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
